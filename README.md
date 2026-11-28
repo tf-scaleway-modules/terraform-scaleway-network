@@ -1,9 +1,13 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/tf-scaleway-modules/.github/main/profile/assets/modules/tf-scaleway-network-logo.png" alt="TF Scaleway Network" width="600">
+</p>
+
 # Scaleway Network Terraform Module
 
-[![Apache 2.0][apache-shield]][apache]
-[![Terraform][terraform-badge]][terraform-url]
-[![Scaleway Provider][scaleway-badge]][scaleway-url]
-[![Latest Release][release-badge]][release-url]
+[![License: Apache 2.0][apache-shield]][apache]
+[![OpenTofu | Terraform >= 1.11][terraform-badge]][terraform-url]
+[![Scaleway provider ~> 2.89][scaleway-badge]][scaleway-url]
+[![Latest release][release-badge]][release-url]
 
 A Terraform module for creating and managing **Scaleway** Network infrastructure. This module provisions VPCs, private networks, public gateways with NAT, Access Control Lists for traffic filtering, and optional SSH bastion hosts. It supports multi-zone deployments for high availability and provides flexible network configuration with IPv4/IPv6 support.
 
@@ -206,22 +210,19 @@ Changes are planned with [OpenSpec](https://github.com/Fission-AI/OpenSpec): `op
 
 ## License
 
-Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for full details.
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for details.
 
 Copyright 2025 - This module is independently maintained and not affiliated with Scaleway.
 
 ## Disclaimer
 
-This module is provided "as is" without warranty of any kind, express or implied. The authors and contributors are not responsible for any issues, damages, or losses arising from the use of this module. No official support is provided. Use at your own risk.
+This module is provided "as is" without warranty of any kind. Always test in non-production environments first.
 
+[apache-shield]: https://img.shields.io/badge/License-Apache%202.0-blue
 [apache]: https://opensource.org/licenses/Apache-2.0
-[apache-shield]: https://img.shields.io/badge/License-Apache%202.0-blue.svg
-
-[terraform-badge]: https://img.shields.io/badge/Terraform-%3E%3D1.11-623CE4
-[terraform-url]: https://www.terraform.io
-
-[scaleway-badge]: https://img.shields.io/badge/Scaleway%20Provider-%3E%3D2.89-4f0599
-[scaleway-url]: https://registry.terraform.io/providers/scaleway/scaleway/
-
-[release-badge]: https://img.shields.io/gitlab/v/release/leminnov/terraform/modules/scaleway-network?include_prereleases&sort=semver
-[release-url]: https://gitlab.com/leminnov/terraform/modules/scaleway-network/-/releases
+[terraform-badge]: https://img.shields.io/badge/OpenTofu%20%7C%20Terraform-%E2%89%A5%201.11-7B42BC
+[terraform-url]: https://opentofu.org
+[scaleway-badge]: https://img.shields.io/badge/Scaleway%20provider-~%3E%202.89-4F0599
+[scaleway-url]: https://registry.terraform.io/providers/scaleway/scaleway/latest
+[release-badge]: https://img.shields.io/github/v/release/tf-scaleway-modules/terraform-scaleway-network?sort=semver&logo=github
+[release-url]: https://github.com/tf-scaleway-modules/terraform-scaleway-network/releases
