@@ -29,7 +29,7 @@ context: |
   keyed by name with optional IPv4/IPv6 subnets, an optional public gateway per
   zone (flexible IP, NAT masquerade, SMTP, SSH bastion) attached to every
   private network through IPAM IPs, and an optional VPC access control list.
-  Published on GitLab (leminnov/terraform/modules/scaleway-network); consumers
+  Published at https://github.com/tf-scaleway-modules/terraform-scaleway-network; consumers
   pin a git tag (?ref=vX.Y.Z). Apache-2.0. OpenSpec was first adopted here by
   the change adopt-openspec; the module had no earlier spec system.
 
