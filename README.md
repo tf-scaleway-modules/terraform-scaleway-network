@@ -138,14 +138,14 @@ Configure the family you used: `access_control_list = { ipv6 = { ... } }`.
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.11.0 |
 | <a name="requirement_scaleway"></a> [scaleway](#requirement\_scaleway) | ~> 2.89 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_scaleway"></a> [scaleway](#provider\_scaleway) | ~> 2.89 |
 
 ## Modules
@@ -155,7 +155,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [scaleway_ipam_ip.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/ipam_ip) | resource |
 | [scaleway_vpc.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/vpc) | resource |
 | [scaleway_vpc_acl.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/vpc_acl) | resource |
@@ -169,7 +169,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_access_control_list"></a> [access\_control\_list](#input\_access\_control\_list) | VPC access control list, with one ACL per IP family set (`ipv4`, `ipv6`). `null` disables it. See Input reference in the README for every attribute. | <pre>object({<br/>    ipv4 = optional(object({<br/>      default_policy = optional(string, "accept")<br/>      rules = optional(list(object({<br/>        source        = string<br/>        destination   = string<br/>        action        = string<br/>        protocol      = optional(string, "ANY")<br/>        src_port_low  = optional(number, 0)<br/>        src_port_high = optional(number, 0)<br/>        dst_port_low  = optional(number, 0)<br/>        dst_port_high = optional(number, 0)<br/>        description   = optional(string)<br/>      })), [])<br/>    }))<br/>    ipv6 = optional(object({<br/>      default_policy = optional(string, "accept")<br/>      rules = optional(list(object({<br/>        source        = string<br/>        destination   = string<br/>        action        = string<br/>        protocol      = optional(string, "ANY")<br/>        src_port_low  = optional(number, 0)<br/>        src_port_high = optional(number, 0)<br/>        dst_port_low  = optional(number, 0)<br/>        dst_port_high = optional(number, 0)<br/>        description   = optional(string)<br/>      })), [])<br/>    }))<br/>  })</pre> | `null` | no |
 | <a name="input_enable_transitivity"></a> [enable\_transitivity](#input\_enable\_transitivity) | Allow packets from peered VPCs (VPC connectors) to transit through this VPC | `bool` | `false` | no |
 | <a name="input_gateway"></a> [gateway](#input\_gateway) | Public gateway settings, applied to one gateway per zone in `zones`. `null` disables the gateways. See Input reference in the README for every attribute. | <pre>object({<br/>    type              = optional(string, "VPC-GW-S")<br/>    flexible_ip_ids   = optional(map(string), {})<br/>    enable_masquerade = optional(bool, true)<br/>    enable_smtp       = optional(bool, false)<br/>    refresh_ssh_keys  = optional(string)<br/>    bastion = optional(object({<br/>      port              = optional(number, 61000)<br/>      allowed_ip_ranges = list(string)<br/>    }))<br/>    pat_rules = optional(map(object({<br/>      zone         = string<br/>      public_port  = number<br/>      private_ip   = string<br/>      private_port = number<br/>      protocol     = optional(string, "both")<br/>    })), {})<br/>  })</pre> | `{}` | no |
@@ -184,7 +184,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_access_control_list_ids"></a> [access\_control\_list\_ids](#output\_access\_control\_list\_ids) | VPC Access Control List IDs by IP family (ipv4, ipv6); empty if no ACL is created |
 | <a name="output_gateway_flexible_ip_addresses"></a> [gateway\_flexible\_ip\_addresses](#output\_gateway\_flexible\_ip\_addresses) | Public IP addresses reserved by the module, by zone (existing IPs from gateway.flexible\_ip\_ids are not listed) |
 | <a name="output_gateway_flexible_ip_ids"></a> [gateway\_flexible\_ip\_ids](#output\_gateway\_flexible\_ip\_ids) | IDs of the flexible IPs reserved by the module, by zone (existing IPs from gateway.flexible\_ip\_ids are not listed) |
